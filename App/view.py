@@ -1,12 +1,16 @@
 import sys
+from App import logic
+from DataStructures.List import array_list as al
 
+default_limit = 1000
+sys.setrecursionlimit(default_limit * 10)
 
 def new_logic():
     """
         Se crea una instancia del controlador
     """
-    #TODO: Llamar la función de la lógica donde se crean las estructuras de datos
-    pass
+    return logic.new_logic()
+
 
 def print_menu():
     print("Bienvenido")
@@ -23,8 +27,8 @@ def load_data(control):
     """
     Carga los datos
     """
-    #TODO: Realizar la carga de datos
-    pass
+    size = input("Ingrese el tamaño del dataset (ej. 05, 25, 50, 75, 100): ")
+    return logic.load_data(control, size)
 
 
 def print_data(control, id):
@@ -34,52 +38,70 @@ def print_data(control, id):
     #TODO: Realizar la función para imprimir un elemento
     pass
 
+
+
 def print_req_1(control):
-    """
-        Función que imprime la solución del Requerimiento 1 en consola
-    """
-    # TODO: Imprimir el resultado del requerimiento 1
-    pass
+    o = int(input("Origen: "))
+    d = int(input("Destino: "))
+    res = logic.req_1(control, o, d)
+
+    print(f"Tiempo: {res['time_ms']:.2f} ms")
+    if not res["found"]:
+        print("No existe ruta.")
+        return
+
+    print(f"Nodos: {res['total_nodes']} | Arcos: {res['total_edges']}")
+    print(f"Dist: {res['total_dist']:.2f} m | Tiempo: {res['total_time']:.2f} s")
+
+    print("--- Nodos ---")
+    n = al.size(res["nodes"])
+    if n <= 10:
+        for i in range(n):
+            print(al.get_element(res["nodes"], i))
+    else:
+        for i in range(5):
+            print(al.get_element(res["nodes"], i))
+        print("...")
+        for i in range(n - 5, n):
+            print(al.get_element(res["nodes"], i))
+
+    print("--- Arcos ---")
+    m = al.size(res["edges"])
+    if m <= 10:
+        for i in range(m):
+            print(al.get_element(res["edges"], i))
+    else:
+        for i in range(5):
+            print(al.get_element(res["edges"], i))
+        print("...")
+        for i in range(m - 5, m):
+            print(al.get_element(res["edges"], i))
 
 
-def print_req_2(control):
-    """
-        Función que imprime la solución del Requerimiento 2 en consola
-    """
-    # TODO: Imprimir el resultado del requerimiento 2
-    pass
-
-
-def print_req_3(control):
-    """
-        Función que imprime la solución del Requerimiento 3 en consola
-    """
-    # TODO: Imprimir el resultado del requerimiento 3
-    pass
 
 
 def print_req_4(control):
-    """
-        Función que imprime la solución del Requerimiento 4 en consola
-    """
-    # TODO: Imprimir el resultado del requerimiento 4
-    pass
+    o = int(input("Nodo inicial: "))
+    res = logic.req_4(control, o)
 
+    print(f"Tiempo: {res['time_ms']:.2f} ms")
+    print(f"Alcanzables: {res['reachable']} | No alcanzables: {res['unreachable']}")
+    print(f"Más lejano T: {res['far_t']} | Más lejano D: {res['far_d']}")
 
-def print_req_5(control):
-    """
-        Función que imprime la solución del Requerimiento 5 en consola
-    """
-    # TODO: Imprimir el resultado del requerimiento 5
-    pass
-
-
-def print_req_6(control):
-    """
-        Función que imprime la solución del Requerimiento 6 en consola
-    """
-    # TODO: Imprimir el resultado del requerimiento 6
-    pass
+    print("--- Comparación ---")
+    n = al.size(res["nodes"])
+    if n <= 20:
+        for i in range(n):
+            print(al.get_element(res["nodes"], i))
+    else:
+        for i in range(10):
+            print(al.get_element(res["nodes"], i))
+        print("...")
+        for i in range(n - 10, n):
+            print(al.get_element(res["nodes"], i))
+            
+            
+            
 
 # Se crea la lógica asociado a la vista
 control = new_logic()
