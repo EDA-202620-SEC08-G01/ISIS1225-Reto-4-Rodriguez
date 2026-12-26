@@ -1,4 +1,9 @@
 import time
+from DataStructures.Graph import bfs, dijkstra
+from DataStructures.List import array_list as al
+from DataStructures.Stack import stack as st
+from DataStructures.Map import map_linear_probing as mp
+
 
 def new_logic():
     """
@@ -20,12 +25,21 @@ def load_data(catalog, filename):
 # Funciones de consulta sobre el catálogo
 
 
+
+
+
+
 def req_1(catalog):
     """
     Retorna el resultado del requerimiento 1
     """
     # TODO: Modificar el requerimiento 1
     pass
+
+
+
+
+
 
 
 
@@ -38,6 +52,14 @@ def req_4(catalog):
 
 
 # Funciones para medir tiempos de ejecucion
+
+
+
+
+
+
+
+
 
 def get_time():
     """
